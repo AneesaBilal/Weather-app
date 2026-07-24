@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.7) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+}
+
+/* Light Theme Purple Override Adjustments */
+html:has(.bg-gradient-to-br) .glass-panel,
+html:has(.bg-gradient-to-br) .glass-card {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(147, 51, 234, 0.2) !important;
+  color: #1e1b4b !important;
+  box-shadow: 0 10px 30px -5px rgba(147, 51, 234, 0.1) !important;
+}
+
+html:has(.bg-gradient-to-br) input,
+html:has(.bg-gradient-to-br) select {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: #1e1b4b !important;
+  border-color: rgba(147, 51, 234, 0.2) !important;
+}
+
+html:has(.bg-gradient-to-br) h1,
+html:has(.bg-gradient-to-br) h2,
+html:has(.bg-gradient-to-br) h3,
+html:has(.bg-gradient-to-br) span,
+html:has(.bg-gradient-to-br) p {
+  color: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+/* Custom Light Purple Theme Configuration */
+[data-theme="light"], .light-theme {
+  --bg-main: #EFE9F7;        /* Soft light purple background */
+  --bg-card: #F7F4FC;        /* Lighter card/container shade */
+  --text-primary: #2D2640;   /* Deep purple-gray for high contrast text */
+  --text-secondary: #6B5E83; /* Muted purple for subtext */
+  --accent-purple: #9A7BCE;  /* Vibrant accent purple */
+  --border-color: #D8CCE8;   /* Soft border color */
+}
